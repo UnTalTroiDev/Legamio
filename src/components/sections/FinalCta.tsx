@@ -114,8 +114,8 @@ export function FinalCta() {
           className="font-display text-[36px] md:text-[52px] font-medium leading-[1.05] tracking-tight text-white"
         >
           ¿Listo para{' '}
-          <span className="font-display-italic font-normal">proteger</span>{' '}
-          tu negocio?
+          <span className="font-display-italic font-normal">litigar</span>{' '}
+          inteligentemente?
         </m.h2>
         <m.p
           variants={fadeInUp}
