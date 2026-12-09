@@ -1,5 +1,6 @@
 import { m } from 'framer-motion';
 import {
+  ArrowRight,
   Bell,
   FileDown,
   FileSignature,
@@ -15,7 +16,7 @@ import {
 import { Badge, Button, Chip, SectionWrapper } from '@/components/ui';
 import { fadeInUp, staggerContainer } from '@/lib/animations';
 import type { ChipColor } from '@/components/ui';
-import { goToApp } from '@/lib/config';
+import { APP_ENTRY_URL, goToApp } from '@/lib/config';
 import { cn } from '@/lib/utils';
 
 interface Feature {
@@ -31,6 +32,8 @@ interface Feature {
   id?: string;
   /** Etiqueta de la esquina superior derecha — solo productos. */
   badge?: string;
+  /** Enlace al producto, bajo el chip — solo productos disponibles. */
+  link?: { label: string; href: string };
 }
 
 /** Productos de pago por suscripción, cada uno con su propio RAG. */
@@ -47,6 +50,7 @@ const products: Feature[] = [
     iconBg: '#FFA200',
     borderHover: 'hover:border-legamio-orange',
     badge: 'Suscripción',
+    link: { label: 'Entrar a Litiga', href: APP_ENTRY_URL },
   },
   {
     id: 'due-diligence',
@@ -180,6 +184,15 @@ function FeatureCard({ feature }: { feature: Feature }) {
       <div className="mt-5">
         <Chip color={f.chipColor}>{f.chip}</Chip>
       </div>
+      {f.link && (
+        <a
+          href={f.link.href}
+          className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-bold text-legamio-ink underline-offset-4 hover:text-legamio-cyan hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-legamio-cyan rounded-sm"
+        >
+          {f.link.label}
+          <ArrowRight className="size-4" aria-hidden />
+        </a>
+      )}
     </m.article>
   );
 }

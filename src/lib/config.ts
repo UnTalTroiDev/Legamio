@@ -3,8 +3,9 @@
  *
  * - `SITE_URL`  → Landing pública (ESTE proyecto). Es la que se indexa en
  *                 buscadores y la URL canónica para SEO / Open Graph.
- * - `APP_URL`   → Dashboard/producto donde el cliente inicia sesión y usará
- *                 el RAG. Es una app aparte (hash routing `/#/...`).
+ * - `APP_URL`   → Producto (Litiga) donde el cliente inicia sesión. Es una
+ *                 app aparte; todos los botones de entrar o empezar llevan a
+ *                 su página de inicio, en la misma pestaña.
  *
  * No es una inconsistencia: la landing y el producto viven en dominios
  * distintos. Centralizamos los enlaces aquí para no esparcir URLs por el
@@ -16,14 +17,17 @@ export const APP_URL = 'https://legamio.com.co';
 /** Correo de ventas para el plan Empresarial. Cambiar aquí en un solo lugar. */
 export const SALES_EMAIL = 'ventas@legamio.com';
 
+/** Página de entrada al producto. */
+export const APP_ENTRY_URL = `${APP_URL}/`;
+
 export const AUTH_LINKS = {
-  login: `${APP_URL}/#/login`,
-  register: `${APP_URL}/#/register`,
+  login: APP_ENTRY_URL,
+  register: APP_ENTRY_URL,
 } as const;
 
 export type AuthTarget = keyof typeof AUTH_LINKS;
 
-/** Redirige al dashboard externo (sale de esta SPA hacia el producto). */
+/** Lleva al producto (sale de esta SPA hacia legamio.com.co). */
 export function goToApp(target: AuthTarget): void {
   window.location.href = AUTH_LINKS[target];
 }
