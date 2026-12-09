@@ -5,8 +5,6 @@ import { ArrowRight, PlayCircle } from 'lucide-react';
 
 import { Badge, Button } from '@/components/ui';
 import { goToApp } from '@/lib/config';
-import { useCountUp } from '@/hooks/useCountUp';
-import { useInView } from '@/hooks/useInView';
 import { fadeInUp, staggerContainer } from '@/lib/animations';
 import LitigaCarousel from '@/components/sections/LitigaCarousel';
 
@@ -24,6 +22,13 @@ const HERO_PHRASES = [
   'firmar con confianza',
   'negociar con respaldo',
   'auditar con certeza',
+];
+
+/** Afirmaciones verificables sobre Litiga (sin cifras de uso). */
+const HERO_FACTS = [
+  'Civil y Comercial y Administrativo',
+  'Texto oficial de las normas: Secretaría del Senado y Gestor Normativo',
+  'Informe ejecutivo y detallado en PDF',
 ];
 
 /**
@@ -90,8 +95,6 @@ function RotatingPhrase({
 }
 
 export function Hero() {
-  const { ref: socialRef, inView } = useInView<HTMLDivElement>({ threshold: 0.3 });
-  const count = useCountUp(2000, inView, 1800);
   const navigate = useNavigate();
 
   return (
@@ -161,29 +164,22 @@ export function Hero() {
             </Button>
           </m.div>
 
-          <m.div
-            ref={socialRef}
+          <m.ul
             variants={fadeInUp}
-            className="mt-2 grid grid-cols-2 gap-x-8 gap-y-2 max-w-md"
+            className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-3 max-w-xl"
           >
-            <div className="border-l-2 border-legamio-cyan pl-4">
-              <p className="font-display text-[36px] md:text-[40px] font-medium leading-none text-legamio-ink tracking-tight">
-                {count.toLocaleString('es-CO')}
-                <span className="font-display-italic text-legamio-cyan">+</span>
-              </p>
-              <p className="mt-2 text-[13px] uppercase tracking-[0.08em] text-legamio-gray">
-                Empresas activas
-              </p>
-            </div>
-            <div className="border-l-2 border-legamio-ink pl-4">
-              <p className="font-display text-[36px] md:text-[40px] font-medium leading-none text-legamio-ink tracking-tight">
-                12<span className="font-display-italic text-legamio-gray">s</span>
-              </p>
-              <p className="mt-2 text-[13px] uppercase tracking-[0.08em] text-legamio-gray">
-                Contrato promedio
-              </p>
-            </div>
-          </m.div>
+            {HERO_FACTS.map((fact, i) => (
+              <li
+                key={fact}
+                className={
+                  'border-l-2 pl-4 text-[14px] leading-snug text-legamio-ink ' +
+                  (i === 1 ? 'border-legamio-ink' : 'border-legamio-cyan')
+                }
+              >
+                {fact}
+              </li>
+            ))}
+          </m.ul>
         </m.div>
 
         {/* Litiga por dentro: capturas del producto en un marco de navegador */}

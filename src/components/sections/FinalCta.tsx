@@ -121,8 +121,8 @@ export function FinalCta() {
           variants={fadeInUp}
           className="mt-5 text-lg font-light text-legamio-faint"
         >
-          Únete a más de 2,000 empresas que ya usan Legamio para resolver su día
-          a día legal.
+          Analiza la demanda, prepara la contestación y la audiencia con el
+          texto oficial de las normas.
         </m.p>
         <m.div
           variants={fadeInUp}

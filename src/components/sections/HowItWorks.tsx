@@ -39,7 +39,7 @@ const steps: Step[] = [
     bg: '#1A1A1A',
     title: 'Obtén tu resultado',
     description:
-      'Recibe la respuesta a tu consulta, contrato generado o guía personalizada. Listo para usar.',
+      'Recibe el análisis de tu expediente, tu contrato o tu informe, listo para usar.',
   },
 ];
 

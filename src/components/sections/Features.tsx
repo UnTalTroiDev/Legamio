@@ -44,7 +44,7 @@ const products: Feature[] = [
     title: 'Legamio Litiga',
     description:
       'Analiza el expediente en cada etapa del proceso, de la demanda al alegato de conclusión: estudia a tu contraparte, anticipa sus movimientos y sugiere tu estrategia.',
-    chip: 'Litigio paso a paso',
+    chip: 'Civil, Comercial y Administrativo (CGP y CPACA)',
     chipColor: 'orange',
     iconColor: '#FFFFFF',
     iconBg: '#FFA200',
