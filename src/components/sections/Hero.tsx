@@ -152,7 +152,7 @@ export function Hero() {
               rightIcon={<ArrowRight className="size-4" />}
               onClick={() => goToApp('register')}
             >
-              Empieza gratis
+              Empezar
             </Button>
             <Button
               variant="ghost"
