@@ -199,7 +199,7 @@ export function Navbar() {
               rightIcon={<ArrowRight className="size-4" />}
               onClick={() => goToApp('register')}
             >
-              Empezar gratis
+              Empezar
             </Button>
           </div>
 
@@ -300,7 +300,7 @@ export function Navbar() {
                   rightIcon={<ArrowRight className="size-4" />}
                   onClick={() => goToApp('register')}
                 >
-                  Empezar gratis
+                  Empezar
                 </Button>
               </div>
             </m.aside>
