@@ -130,7 +130,7 @@ const capabilities: Feature[] = [
     icon: Shield,
     title: 'Confidencialidad garantizada',
     description:
-      'Tu información y documentos están protegidos mediante medidas de seguridad diseñadas para resguardar su confidencialidad e integridad.',
+      'Tu información y documentos están protegidos con medidas de seguridad que resguardan su confidencialidad e integridad. Y con Zero Data Retention (ZDR), la IA procesa tus documentos sin guardarlos ni usarlos para entrenar modelos.',
     chip: 'Reserva absoluta',
     chipColor: 'gray',
     iconColor: '#FFFFFF',
