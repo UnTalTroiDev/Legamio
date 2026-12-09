@@ -153,6 +153,18 @@ body {
   animation: legamio-bounce 1.2s infinite ease-in-out;
 }
 
+/* Carrusel «Litiga por dentro»: barra de progreso del autoplay */
+@keyframes litiga-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.litiga-progress {
+  transform-origin: left center;
+  animation-name: litiga-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
 /* Respeta prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -162,5 +174,10 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* El carrusel cambia de imagen con un fundido suave en vez de deslizar. */
+  .litiga-fade {
+    transition: opacity 400ms ease !important;
   }
 }

@@ -1,5 +1,6 @@
 import { m } from 'framer-motion';
 import {
+  ArrowRight,
   Bell,
   FileDown,
   FileSignature,
@@ -15,7 +16,7 @@ import {
 import { Badge, Button, Chip, SectionWrapper } from '@/components/ui';
 import { fadeInUp, staggerContainer } from '@/lib/animations';
 import type { ChipColor } from '@/components/ui';
-import { goToApp } from '@/lib/config';
+import { APP_ENTRY_URL, goToApp } from '@/lib/config';
 import { cn } from '@/lib/utils';
 
 interface Feature {
@@ -31,6 +32,8 @@ interface Feature {
   id?: string;
   /** Etiqueta de la esquina superior derecha — solo productos. */
   badge?: string;
+  /** Enlace al producto, bajo el chip — solo productos disponibles. */
+  link?: { label: string; href: string };
 }
 
 /** Productos de pago por suscripción, cada uno con su propio RAG. */
@@ -41,12 +44,13 @@ const products: Feature[] = [
     title: 'Legamio Litiga',
     description:
       'Analiza el expediente en cada etapa del proceso, de la demanda al alegato de conclusión: estudia a tu contraparte, anticipa sus movimientos y sugiere tu estrategia.',
-    chip: 'Litigio paso a paso',
+    chip: 'Civil, Comercial y Administrativo (CGP y CPACA)',
     chipColor: 'orange',
     iconColor: '#FFFFFF',
     iconBg: '#FFA200',
     borderHover: 'hover:border-legamio-orange',
     badge: 'Suscripción',
+    link: { label: 'Entrar a Litiga', href: APP_ENTRY_URL },
   },
   {
     id: 'due-diligence',
@@ -93,7 +97,7 @@ const capabilities: Feature[] = [
     icon: Layers,
     title: 'Análisis en cada etapa del proceso',
     description:
-      'Demanda, contestación, traslado, control probatorio, audiencia inicial, instrucción y alegato: Legamio Litiga revisa el expediente etapa por etapa, con más de 40 puntos de análisis y sugerencias concretas para tu siguiente actuación. La IA anticipa; el abogado decide.',
+      'Demanda, contestación, traslado, control probatorio, audiencia inicial, instrucción y alegato de conclusión: Legamio Litiga revisa el expediente etapa por etapa, con más de 40 puntos de análisis y sugerencias concretas para tu siguiente actuación. La IA anticipa; el abogado decide.',
     chip: '7 momentos · +40 etapas',
     chipColor: 'yellow',
     iconColor: '#A88500',
@@ -126,7 +130,7 @@ const capabilities: Feature[] = [
     icon: Shield,
     title: 'Confidencialidad garantizada',
     description:
-      'Tu información y documentos están protegidos mediante medidas de seguridad diseñadas para resguardar su confidencialidad e integridad.',
+      'Tu información y documentos están protegidos con medidas de seguridad que resguardan su confidencialidad e integridad. Y con Zero Data Retention (ZDR), la IA procesa tus documentos sin guardarlos ni usarlos para entrenar modelos.',
     chip: 'Reserva absoluta',
     chipColor: 'gray',
     iconColor: '#FFFFFF',
@@ -180,6 +184,15 @@ function FeatureCard({ feature }: { feature: Feature }) {
       <div className="mt-5">
         <Chip color={f.chipColor}>{f.chip}</Chip>
       </div>
+      {f.link && (
+        <a
+          href={f.link.href}
+          className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-bold text-legamio-ink underline-offset-4 hover:text-legamio-cyan hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-legamio-cyan rounded-sm"
+        >
+          {f.link.label}
+          <ArrowRight className="size-4" aria-hidden />
+        </a>
+      )}
     </m.article>
   );
 }

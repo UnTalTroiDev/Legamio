@@ -114,15 +114,15 @@ export function FinalCta() {
           className="font-display text-[36px] md:text-[52px] font-medium leading-[1.05] tracking-tight text-white"
         >
           ¿Listo para{' '}
-          <span className="font-display-italic font-normal">proteger</span>{' '}
-          tu negocio?
+          <span className="font-display-italic font-normal">litigar</span>{' '}
+          inteligentemente?
         </m.h2>
         <m.p
           variants={fadeInUp}
           className="mt-5 text-lg font-light text-legamio-faint"
         >
-          Únete a más de 2,000 empresas que ya usan Legamio para resolver su día
-          a día legal.
+          Analiza la demanda, prepara la contestación y la audiencia con el
+          texto oficial de las normas.
         </m.p>
         <m.div
           variants={fadeInUp}
@@ -134,7 +134,7 @@ export function FinalCta() {
             rightIcon={<ArrowRight className="size-4" />}
             onClick={() => goToApp('register')}
           >
-            Empezar gratis
+            Empezar
           </Button>
           <Button
             size="lg"

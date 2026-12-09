@@ -1,5 +1,5 @@
 import { m } from 'framer-motion';
-import { CheckCircle, Cpu, MessageSquare, type LucideIcon } from 'lucide-react';
+import { CheckCircle, Cpu, FolderUp, type LucideIcon } from 'lucide-react';
 
 import { SectionWrapper } from '@/components/ui';
 import { fadeInUp, staggerContainer } from '@/lib/animations';
@@ -17,29 +17,29 @@ const steps: Step[] = [
   {
     number: '01',
     numberColor: '#21C2FF',
-    icon: MessageSquare,
+    icon: FolderUp,
     bg: '#21C2FF',
-    title: 'Describe tu situación',
+    title: 'Sube el expediente',
     description:
-      'Cuéntanos qué necesitas en lenguaje natural. Sin tecnicismos, sin formularios complejos.',
+      'Elige si el caso es Civil y Comercial o Administrativo y sube la demanda con sus anexos en PDF, incluso escaneados.',
   },
   {
     number: '02',
     numberColor: '#FF6BFF',
     icon: Cpu,
     bg: '#FF6BFF',
-    title: 'Nuestra IA analiza',
+    title: 'Litiga lo analiza',
     description:
-      'Nuestro motor de inteligencia legal colombiana procesa tu caso y encuentra la mejor solución.',
+      'Revisa el expediente capítulo por capítulo, con el texto oficial del CGP, el CPACA y las demás normas, y cita la página de cada hallazgo.',
   },
   {
     number: '03',
     numberColor: '#1A1A1A',
     icon: CheckCircle,
     bg: '#1A1A1A',
-    title: 'Obtén tu resultado',
+    title: 'Recibe tu informe',
     description:
-      'Recibe la respuesta a tu consulta, contrato generado o guía personalizada. Listo para usar.',
+      'Conclusiones, alertas y pendientes en pantalla, más dos informes en PDF: el ejecutivo y el detallado. Tú decides la estrategia.',
   },
 ];
 
@@ -63,7 +63,7 @@ export function HowItWorks() {
           variants={fadeInUp}
           className="mt-4 text-xl font-light text-legamio-gray"
         >
-          En 3 simples pasos tienes tu solución legal lista
+          Del expediente al informe, en tres pasos
         </m.p>
       </m.div>
 

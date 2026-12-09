@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, FileQuestion } from 'lucide-react';
 
 import { Button } from '@/components/ui';
+import { goToApp } from '@/lib/config';
 
 export function NotFound() {
   useEffect(() => {
@@ -55,11 +56,9 @@ export function NotFound() {
               Volver al inicio
             </Button>
           </Link>
-          <Link to="/chat">
-            <Button variant="ghost" size="lg">
-              Probar Legamio IA
-            </Button>
-          </Link>
+          <Button variant="ghost" size="lg" onClick={() => goToApp('login')}>
+            Entrar a Litiga
+          </Button>
         </div>
       </div>
     </section>
