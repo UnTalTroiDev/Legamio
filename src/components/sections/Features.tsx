@@ -97,7 +97,7 @@ const capabilities: Feature[] = [
     icon: Layers,
     title: 'Análisis en cada etapa del proceso',
     description:
-      'Demanda, contestación, traslado, control probatorio, audiencia inicial, instrucción y alegato: Legamio Litiga revisa el expediente etapa por etapa, con más de 40 puntos de análisis y sugerencias concretas para tu siguiente actuación. La IA anticipa; el abogado decide.',
+      'Demanda, contestación, traslado, control probatorio, audiencia inicial, instrucción y alegato de conclusión: Legamio Litiga revisa el expediente etapa por etapa, con más de 40 puntos de análisis y sugerencias concretas para tu siguiente actuación. La IA anticipa; el abogado decide.',
     chip: '7 momentos · +40 etapas',
     chipColor: 'yellow',
     iconColor: '#A88500',
