@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
-import { ArrowRight, PlayCircle, Send, Sparkles } from 'lucide-react';
+import { ArrowRight, PlayCircle } from 'lucide-react';
 
-import LegamioMark from '@/assets/logo/LegamioMark';
 import { Badge, Button } from '@/components/ui';
 import { goToApp } from '@/lib/config';
 import { useCountUp } from '@/hooks/useCountUp';
 import { useInView } from '@/hooks/useInView';
-import { fadeInUp, staggerContainer, floatY } from '@/lib/animations';
+import { fadeInUp, staggerContainer } from '@/lib/animations';
+import LitigaCarousel from '@/components/sections/LitigaCarousel';
 
 const HERO_PHRASES = [
   'analizar la demanda',
@@ -92,7 +92,6 @@ function RotatingPhrase({
 export function Hero() {
   const { ref: socialRef, inView } = useInView<HTMLDivElement>({ threshold: 0.3 });
   const count = useCountUp(2000, inView, 1800);
-  const reduce = useReducedMotion();
   const navigate = useNavigate();
 
   return (
@@ -187,8 +186,8 @@ export function Hero() {
           </m.div>
         </m.div>
 
-        {/* Mockup chat */}
-        <div className="relative">
+        {/* Litiga por dentro: capturas del producto en un marco de navegador */}
+        <div className="relative lg:-mr-6 xl:-mr-10">
           {/* Halo cyan dominante + halo magenta sutil de balance cromático */}
           <div
             aria-hidden
@@ -207,83 +206,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="relative"
           >
-            <m.div
-              animate={reduce ? undefined : floatY(12, 4)}
-              className="relative rounded-3xl bg-white border border-legamio-border shadow-[0_16px_48px_rgba(0,0,0,0.14)] overflow-hidden"
-            >
-              <div className="flex items-center justify-between gap-3 border-b border-[#F0F0F0] px-5 py-4">
-                <div className="flex items-center gap-2">
-                  <LegamioMark size={28} />
-                  <span className="font-bold text-legamio-ink text-sm">Legamio IA</span>
-                </div>
-                <span className="flex items-center gap-1.5 text-[11px] text-legamio-cyan font-bold">
-                  <span className="relative inline-flex size-2">
-                    <span className="absolute inset-0 animate-ping rounded-full bg-legamio-cyan opacity-70" />
-                    <span className="relative inline-block size-2 rounded-full bg-legamio-cyan" />
-                  </span>
-                  En línea
-                </span>
-              </div>
-
-              <div className="flex flex-col gap-4 px-5 py-6 bg-white">
-                <div className="self-end max-w-[80%] rounded-2xl rounded-br-md bg-legamio-cyan px-4 py-3 text-white text-sm shadow-[0_4px_12px_rgba(33,194,255,0.25)]">
-                  ¿Qué contrato necesito para un empleado por horas?
-                </div>
-
-                <div className="self-start max-w-[88%] rounded-2xl rounded-bl-md border border-[#E8F8FF] bg-legamio-surface px-4 py-3 text-legamio-ink text-sm">
-                  <div className="flex items-center gap-2 mb-2 text-[12px] text-legamio-gray">
-                    <LegamioMark size={16} />
-                    <span className="font-bold">Legamio IA</span>
-                  </div>
-                  Para un empleado por horas en Colombia te recomiendo un{' '}
-                  <strong>Contrato Laboral por Horas</strong> regulado por el
-                  Código Sustantivo del Trabajo. ¿Quieres que lo genere ahora?
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 border-t border-[#F0F0F0] bg-white px-3 py-3">
-                <div className="flex-1 rounded-full bg-legamio-surface px-4 py-2.5 text-sm text-legamio-muted">
-                  Describe tu situación legal…
-                </div>
-                <button
-                  type="button"
-                  aria-label="Enviar"
-                  className="grid size-10 place-items-center rounded-full bg-legamio-cyan text-white shadow-[0_4px_12px_rgba(33,194,255,0.35)] hover:brightness-110 transition"
-                >
-                  <Send className="size-4" />
-                </button>
-              </div>
-            </m.div>
-          </m.div>
-
-          {/* Tarjeta flotante: independiente del chat (flota en contra-fase) */}
-          <m.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={
-              reduce
-                ? { opacity: 1, x: 0 }
-                : { opacity: 1, x: 0, y: [0, 6, 0] }
-            }
-            transition={
-              reduce
-                ? { delay: 0.7, duration: 0.5 }
-                : {
-                    opacity: { delay: 0.7, duration: 0.5 },
-                    x: { delay: 0.7, duration: 0.5 },
-                    y: { duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1.2 },
-                  }
-            }
-            className="absolute -bottom-6 -left-6 z-10 hidden sm:flex items-center gap-3 rounded-2xl bg-white border border-legamio-border shadow-[0_8px_24px_rgba(0,0,0,0.10)] px-4 py-3"
-          >
-            <span className="grid size-9 place-items-center rounded-full bg-legamio-yellow-soft text-[#A88500]">
-              <Sparkles className="size-4" />
-            </span>
-            <div className="text-xs">
-              <p className="font-bold text-legamio-ink">Contrato listo</p>
-              <p className="text-legamio-gray">
-                en <span className="font-display-italic font-medium text-legamio-ink">12s</span>
-              </p>
-            </div>
+            <LitigaCarousel />
           </m.div>
         </div>
       </div>
