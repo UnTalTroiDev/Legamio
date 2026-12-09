@@ -1,20 +1,16 @@
-import { useState } from 'react';
-import { AnimatePresence, m } from 'framer-motion';
-import { Check, CreditCard, Lock, ShieldCheck } from 'lucide-react';
+import { m } from 'framer-motion';
+import { Check, Lock, ShieldCheck } from 'lucide-react';
 
 import { Badge, Button, SectionWrapper } from '@/components/ui';
 import { fadeInUp, staggerContainer } from '@/lib/animations';
 import { contactSales, goToApp } from '@/lib/config';
 import { cn } from '@/lib/utils';
 
-type Cycle = 'monthly' | 'annual';
-
 interface Plan {
   name: string;
   badge: string;
   description: string;
-  priceMonthly: string;
-  priceAnnual: string;
+  price: string;
   priceSuffix?: string;
   features: string[];
   cta: string;
@@ -24,55 +20,43 @@ interface Plan {
 
 const plans: Plan[] = [
   {
-    name: 'Gratuito',
-    badge: 'Gratis para siempre',
-    description: 'Ideal para probar Legamio.',
-    priceMonthly: '$0',
-    priceAnnual: '$0',
-    priceSuffix: '/ mes',
+    name: 'Pro',
+    badge: 'Para empezar',
+    description: 'Para abogados independientes.',
+    price: '$150.000',
+    priceSuffix: 'COP / mes',
     features: [
-      '3 consultas IA por mes',
-      '1 contrato básico',
-      'Acceso a guías gratuitas',
-      'Soporte por email',
+      '200 créditos',
+      'Legamio Litiga: Civil y Comercial y Administrativo',
+      'Informe ejecutivo y detallado en PDF',
     ],
-    cta: 'Empezar gratis',
+    cta: 'Empezar con Pro',
     highlight: false,
     variant: 'light',
   },
   {
-    name: 'Pro',
-    badge: 'Más popular',
-    description: 'Para emprendedores y PYMEs.',
-    priceMonthly: '$49.000',
-    priceAnnual: '$39.000',
+    name: 'Expert',
+    badge: 'Recomendado',
+    description: 'Para abogados y firmas con más casos.',
+    price: '$280.000',
     priceSuffix: 'COP / mes',
     features: [
-      'Consultas IA ilimitadas',
-      '10 contratos por mes',
-      'Todas las guías premium',
-      'Dashboard completo',
-      'Alertas legales',
-      'Soporte prioritario',
+      '500 créditos',
+      'Legamio Litiga: Civil y Comercial y Administrativo',
+      'Informe ejecutivo y detallado en PDF',
     ],
-    cta: 'Empezar con Pro',
+    cta: 'Empezar con Expert',
     highlight: true,
     variant: 'cyan',
   },
   {
     name: 'Empresarial',
     badge: 'Para equipos',
-    description: 'Compañías con necesidades a medida.',
-    priceMonthly: 'Personalizado',
-    priceAnnual: 'Personalizado',
-    priceSuffix: 'contáctanos',
+    description: 'Firmas y empresas con necesidades a medida.',
+    price: 'Bajo cotización',
     features: [
-      'Todo lo de Pro',
-      'Usuarios ilimitados',
-      'Contratos ilimitados',
-      'Integración con tus sistemas',
-      'Soporte garantizado',
-      'Gerente de cuenta dedicado',
+      'Todo lo de Expert',
+      'Créditos a la medida de tu volumen',
     ],
     cta: 'Hablar con ventas',
     highlight: false,
@@ -81,14 +65,11 @@ const plans: Plan[] = [
 ];
 
 const guarantees = [
-  { icon: CreditCard, label: 'Sin tarjeta de crédito' },
   { icon: ShieldCheck, label: 'Cancela cuando quieras' },
   { icon: Lock, label: 'Datos protegidos (Ley 1581)' },
 ];
 
 export function Pricing() {
-  const [cycle, setCycle] = useState<Cycle>('monthly');
-
   return (
     <SectionWrapper id="precios" background="white">
       <m.div
@@ -112,52 +93,9 @@ export function Pricing() {
           variants={fadeInUp}
           className="mt-4 text-lg font-light text-legamio-gray"
         >
-          Comienza gratis. Escala cuando tu negocio lo requiera. Sin sorpresas.
+          Elige los créditos que necesitas. Escala cuando tu práctica lo requiera. Sin sorpresas.
         </m.p>
 
-        <m.div
-          variants={fadeInUp}
-          className="relative mt-8 inline-grid grid-cols-2 rounded-full border border-legamio-border bg-legamio-surface p-1.5"
-          role="tablist"
-          aria-label="Ciclo de facturación"
-        >
-          {/* Píldora deslizante (CSS puro: dos columnas iguales, translateX exacto) */}
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-y-1.5 left-1.5 w-[calc(50%-6px)] rounded-full bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform duration-300 ease-out motion-reduce:transition-none"
-            style={{ transform: cycle === 'annual' ? 'translateX(100%)' : 'translateX(0)' }}
-          />
-          <button
-            type="button"
-            role="tab"
-            aria-selected={cycle === 'monthly'}
-            onClick={() => setCycle('monthly')}
-            className={cn(
-              'relative z-10 px-5 py-2 text-sm font-bold rounded-full transition-colors',
-              cycle === 'monthly' ? 'text-legamio-ink' : 'text-legamio-gray',
-            )}
-          >
-            Mensual
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={cycle === 'annual'}
-            onClick={() => setCycle('annual')}
-            className={cn(
-              'relative z-10 flex items-center justify-center gap-2 px-5 py-2 text-sm font-bold rounded-full transition-colors',
-              cycle === 'annual' ? 'text-legamio-ink' : 'text-legamio-gray',
-            )}
-          >
-            Anual
-            <span
-              className="rounded-full bg-legamio-cyan px-2 py-0.5 text-[11px] font-bold text-white"
-              aria-label="Ahorra 20%"
-            >
-              -20%
-            </span>
-          </button>
-        </m.div>
       </m.div>
 
       <m.div
@@ -227,21 +165,14 @@ export function Pricing() {
               </p>
 
               <div className="mt-6 flex items-baseline gap-2 min-h-[40px]">
-                <AnimatePresence mode="wait" initial={false}>
-                  <m.span
-                    key={`${plan.name}-${cycle}`}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                    className={cn(
-                      'text-4xl font-bold tracking-tight',
-                      plan.variant === 'light' ? 'text-legamio-ink' : 'text-white',
-                    )}
-                  >
-                    {cycle === 'monthly' ? plan.priceMonthly : plan.priceAnnual}
-                  </m.span>
-                </AnimatePresence>
+                <span
+                  className={cn(
+                    'text-4xl font-bold tracking-tight',
+                    plan.variant === 'light' ? 'text-legamio-ink' : 'text-white',
+                  )}
+                >
+                  {plan.price}
+                </span>
                 {plan.priceSuffix && (
                   <span
                     className={cn(
@@ -255,11 +186,6 @@ export function Pricing() {
                   </span>
                 )}
               </div>
-              {cycle === 'annual' && plan.variant === 'cyan' && (
-                <p className="mt-2 text-xs text-white/85">
-                  Facturado anualmente · ahorra 20%
-                </p>
-              )}
             </div>
 
             <div className="flex-1 px-7 py-7 bg-white">

@@ -134,7 +134,7 @@ export function FinalCta() {
             rightIcon={<ArrowRight className="size-4" />}
             onClick={() => goToApp('register')}
           >
-            Empezar gratis
+            Empezar
           </Button>
           <Button
             size="lg"
