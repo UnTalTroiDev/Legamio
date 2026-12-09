@@ -110,7 +110,7 @@ export function Hero() {
         }}
       />
 
-      <div className="relative mx-auto grid w-full max-w-[1200px] grid-cols-1 lg:grid-cols-2 items-center gap-12 px-6">
+      <div className="relative mx-auto grid w-full max-w-[1200px] grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-20 px-6">
         <m.div
           initial="hidden"
           animate="visible"
@@ -129,7 +129,7 @@ export function Hero() {
 
           <m.h1
             variants={fadeInUp}
-            className="font-display text-[40px] md:text-[64px] font-medium leading-[1.02] tracking-tight text-legamio-ink"
+            className="font-display text-[40px] md:text-[64px] lg:text-[52px] xl:text-[64px] font-medium leading-[1.02] tracking-tight text-legamio-ink"
           >
             Tu aliado legal para{' '}
             <RotatingPhrase phrases={HERO_PHRASES} />
@@ -183,7 +183,7 @@ export function Hero() {
         </m.div>
 
         {/* Litiga por dentro: capturas del producto en un marco de navegador */}
-        <div className="relative lg:-mr-6 xl:-mr-10">
+        <div className="relative lg:ml-14 lg:mr-[calc(-1*clamp(16px,(100vw-1200px)/2-8px,80px))]">
           {/* Halo cyan dominante + halo magenta sutil de balance cromático */}
           <div
             aria-hidden
