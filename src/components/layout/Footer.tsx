@@ -57,10 +57,9 @@ const columns: FooterColumn[] = [
   {
     title: 'Legal',
     links: [
-      { label: 'Términos de uso', to: '/#terminos' },
-      { label: 'Política de privacidad', to: '/#privacidad' },
-      { label: 'Política de cookies', to: '/#cookies' },
-      { label: 'Ley 1581 (datos)', to: '/#ley-1581' },
+      { label: 'Términos y condiciones', to: '/terminos' },
+      { label: 'Tratamiento de datos (Ley 1581)', to: '/tratamiento-de-datos' },
+      { label: 'Política de cookies', to: '/tratamiento-de-datos#s23' },
     ],
   },
 ];

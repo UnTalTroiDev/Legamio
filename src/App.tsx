@@ -9,6 +9,8 @@ import LandingPage from '@/pages/Landing';
 import ChatPage from '@/pages/ChatPage';
 import ContractsPage from '@/pages/ContractsPage';
 import PricingPage from '@/pages/PricingPage';
+import PoliticaDatosPage from '@/pages/PoliticaDatosPage';
+import TerminosPage from '@/pages/TerminosPage';
 import NotFoundPage from '@/pages/NotFound';
 
 function RouteScrollReset() {
@@ -44,6 +46,8 @@ function App() {
           <Route path="/chat" element={<ChatPage />} />
           <Route path="/contratos" element={<ContractsPage />} />
           <Route path="/precios" element={<PricingPage />} />
+          <Route path="/terminos" element={<TerminosPage />} />
+          <Route path="/tratamiento-de-datos" element={<PoliticaDatosPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
